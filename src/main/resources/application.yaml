@@ -1,0 +1,28 @@
+# 应用服务 WEB 访问端口
+server:
+  port: 8080
+
+
+
+telegram:
+  bot:
+    token: ${TELEGRAM_BOT_TOKEN:}
+    crater-id: 6058294673
+    user-name: Xiao hu
+
+spring:
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://127.0.0.1:33061/mmbots?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=True
+    username: ${SPRING_DATASOURCE_USERNAME:root}
+    password: ${SPRING_DATASOURCE_PASSWORD:}
+
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true          # 下划线转驼峰
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl   # 开发环境打印 SQL
+  global-config:
+    db-config:
+      id-type: auto                             # 主键自增
+  # 只有写自定义 XML 时才需要；纯 BaseMapper 不用配
+  # mapper-locations: classpath:/mapper/**/*.xml
