@@ -7,7 +7,7 @@ server:
 telegram:
   bot:
     token: ${TELEGRAM_BOT_TOKEN:}
-    crater-id: 6058294673
+    crater-id: ${TELEGRAM_BOT_CRATER_ID:}
     user-name: Xiao hu
 
 spring:
