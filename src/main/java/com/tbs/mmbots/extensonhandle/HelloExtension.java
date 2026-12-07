@@ -17,7 +17,7 @@ public class HelloExtension implements AbilityExtension {
                 .locality(Locality.ALL)
                 .privacy(Privacy.PUBLIC)
                 .action((ctx) -> {
-                    ctx.bot().getSilent().send("Hi " + ctx.firstArg(), ctx.chatId());
+                    ctx.bot().getSilent().send("hi " + ctx.firstArg(), ctx.chatId());
                 })
                 .build();
     }
@@ -29,7 +29,20 @@ public class HelloExtension implements AbilityExtension {
                 .locality(Locality.ALL)
                 .privacy(Privacy.PUBLIC)
                 .action((ctx) -> {
-                    ctx.bot().getSilent().send("HiM " + ctx.firstArg(), ctx.chatId());
+                    ctx.bot().getSilent().send("him " + ctx.firstArg(), ctx.chatId());
+                })
+                .build();
+    }
+
+
+    public Ability mid() {
+        return Ability.builder()
+                .name("mid")
+                // 聊天类型
+                .locality(Locality.ALL)
+                .privacy(Privacy.PUBLIC)
+                .action((ctx) -> {
+                    ctx.bot().getSilent().send("mid " + ctx.user().getId(), ctx.chatId());
                 })
                 .build();
     }

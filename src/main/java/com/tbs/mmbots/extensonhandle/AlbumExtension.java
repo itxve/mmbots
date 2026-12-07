@@ -2,8 +2,8 @@ package com.tbs.mmbots.extensonhandle;
 
 import com.tbs.mmbots.album.AlbumCollector;
 import com.tbs.mmbots.album.AlbumHandler;
-import com.tbs.mmbots.bot.HelloBot;
-import com.tbs.mmbots.bot.HelloBotProperties;
+import com.tbs.mmbots.bots.HelloBot;
+import com.tbs.mmbots.config.HelloBotProperties;
 import org.mapdb.DB;
 import org.telegram.telegrambots.abilitybots.api.objects.Ability;
 import org.telegram.telegrambots.abilitybots.api.objects.Locality;

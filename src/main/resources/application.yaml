@@ -2,15 +2,21 @@
 server:
   port: 8080
 
-
-
 telegram:
   bot:
+    mode: ${TELEGRAM_BOT_MODE:polling}
     token: ${TELEGRAM_BOT_TOKEN:}
     crater-id: ${TELEGRAM_BOT_CRATER_ID:}
-    user-name: Xiao hu
+    user-name: ${TELEGRAM_BOT_USER_NAME:hello_bot}
+    webhook-url: ${TELEGRAM_BOT_WEBHOOK_URL:}
+    quiet-ms: 1000
+
+telegrambots:
+  enabled: false
 
 spring:
+  profiles:
+    active: dev
   datasource:
     driver-class-name: com.mysql.cj.jdbc.Driver
     url: jdbc:mysql://127.0.0.1:33061/mmbots?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=True

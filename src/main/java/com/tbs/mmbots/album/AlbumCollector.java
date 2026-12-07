@@ -1,6 +1,6 @@
 package com.tbs.mmbots.album;
 
-import com.tbs.mmbots.bot.HelloBotProperties;
+import com.tbs.mmbots.config.HelloBotProperties;
 import jakarta.annotation.PostConstruct;
 import jakarta.annotation.PreDestroy;
 import org.mapdb.DB;

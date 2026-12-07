@@ -45,18 +45,21 @@ mysql -h 127.0.0.1 -P 3306 -u <数据库用户> -p < sql/init.sql
 
 ### 2. 配置机器人和数据库连接
 
-可在 `src/main/resources/application.yaml` 中配置机器人 Token、机器人用户名、创建者 Telegram 用户 ID，以及 MySQL 地址、用户名和密码。建议通过环境变量覆盖敏感值：
+可在 `src/main/resources/application.yaml` 中配置机器人 Token、机器人用户名、创建者 Telegram 用户 ID，以及 MySQL
+地址、用户名和密码。建议通过环境变量覆盖敏感值：
 
 ```bash
+export TELEGRAM_BOT_MODE='polling' # webhook 或 polling
 export TELEGRAM_BOT_TOKEN='<你的 Telegram Bot Token>'
 export TELEGRAM_BOT_USER_NAME='<机器人的用户名>'
 export TELEGRAM_BOT_CRATER_ID='<你的 Telegram 数字用户 ID>'
+export TELEGRAM_BOT_WEBHOOK_URL='https://bot.example.com:8443'
 export SPRING_DATASOURCE_URL='jdbc:mysql://127.0.0.1:3306/mmbots?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true'
 export SPRING_DATASOURCE_USERNAME='<数据库用户>'
 export SPRING_DATASOURCE_PASSWORD='<数据库密码>'
 ```
 
-`TELEGRAM_BOT_CRATER_ID` 对应项目属性名 `crater-id`。不要将真实 Token 或密码提交到版本库。
+此项目当前配置单个 Bot。不要将真实 Token 或数据库密码提交到版本库。
 
 ### 3. 运行
 
@@ -71,7 +74,18 @@ mvn package
 java -jar target/mmbots-0.0.1-SNAPSHOT.jar
 ```
 
-机器人采用 long polling 接收 Telegram 更新。确保运行环境可以访问 Telegram API，且数据库已启动并可连接。
+机器人采用 polling 接收 Telegram 更新。确保运行环境可以访问 Telegram API，且数据库已启动并可连接。
+
+### 选择更新接收模式
+
+设置 `TELEGRAM_BOT_MODE=webhook` 时，`TELEGRAM_BOT_WEBHOOK_URL` 应是完整公网 HTTPS 地址，例如
+`https://your.domain.com:8443/hello-bot`。地址可带端口和一个路径段；该路径必须与 Bot 的 `getBotPath ()
+` 一致。Webhook 请求由 Spring Webhook starter 接收，使用 Spring 的 `server.port`（默认 `8080`）；如果应用位于反向代理之后，将
+HTTPS 请求转发到该端口。
+
+Bot 实现 TelegramBots 提供的 `TelegramWebhookBot` 接口，并注册到 Spring 的 `TelegramBotsSpringWebhookApplication`
+。同一个应用实例只会启动配置选中的一种更新接收模式。启动 long polling 时会先删除 Telegram 上该 Bot 已配置的 webhook；启动
+webhook 时会设置 webhook URL。运行时不要同时启动同一 Bot 的多个实例并分别选择不同模式。
 
 ## 用法示例
 
@@ -116,9 +130,11 @@ public class MyAlbumHandler implements AlbumHandler {
 
 ## 添加其他 AbilityExtension
 
-普通命令通过实现 `AbilityExtension` 添加。将扩展声明为 Spring Bean，在其中定义返回 `Ability` 的 `public` 方法；AbilityBots 注册时会扫描这些方法。下面是类似项目中 `HelloExtension` 的 `/hello` 命令示例：
+普通命令通过实现 `AbilityExtension` 添加。将扩展声明为 Spring Bean，在其中定义返回 `Ability` 的 `public` 方法；AbilityBots
+注册时会扫描这些方法。下面是类似项目中 `HelloExtension` 的 `/hello` 命令示例：
 
 ```java
+
 @Component
 public class GreetingExtension implements AbilityExtension {
     public Ability hello() {
@@ -148,7 +164,8 @@ public AbilityExtension greetingExtension() {
 }
 ```
 
-项目已有的 `HelloExtension` 演示了 `/hi` 和 `/him` 命令；`AlbumExtension` 也是 `AbilityExtension`，它定义 `default` Ability，将媒体更新转交给 `AlbumCollector`。启动注册由 `BotRegistrationConfig` 调用 `helloBot.onRegister()` 完成。
+项目已有的 `HelloExtension` 演示了 `/hi` 和 `/him` 命令；`AlbumExtension` 也是 `AbilityExtension`，它定义 `default`
+Ability，将媒体更新转交给 `AlbumCollector`。`HelloBot` 初始化时会调用 `onRegister()` 注册这些 Ability。
 
 ## 项目结构
 
